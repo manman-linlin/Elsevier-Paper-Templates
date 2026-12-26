@@ -165,8 +165,6 @@ latexmk -pdf main-dc.tex
 
 ## 来源与许可
 
-本模板根据个人向 Elsevier 旗下期刊投稿时使用的材料改编，非 Elsevier 官方模板。
-
 Word 版式参考及相关论文出处见 [Word 写作指南](05.Manuscripts/Word模板/README.md)。LaTeX 部分保留了[上游源码](05.Manuscripts/LaTeX模板/upstream/)及原始声明，各组件的版本、来源和许可范围见 [NOTICE](05.Manuscripts/LaTeX模板/NOTICE.md)。本仓库未另设统一许可证。
 
 英文示例由 AI 辅助起草。示例中的作者、机构、邮箱、履历和投稿声明均为虚构，Mira Chen 的头像由 AI 生成。
