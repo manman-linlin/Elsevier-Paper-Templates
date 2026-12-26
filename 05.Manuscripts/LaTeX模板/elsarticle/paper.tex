@@ -1,32 +1,57 @@
-% 三个引用入口共用这份首页。请填写真实题名、作者、单位及通信邮箱。
+% 三个引用入口共用此文件。
 % \journal{Journal name}
 \begin{frontmatter}
-\title{How a two-pixel shift changes bounding box overlap}
+\title{When two pixels change a detection match}
 
-\author[aff1]{First Author}
-\author[aff1]{Second Author\corref{cor1}}
-\ead{author@example.org}
+% 匿名送审时使用主文件中的 doubleblind 选项。若需提交匿名源码，
+% 在单独的副本中删除下面两个 AUTHOR 标记之间的内容，保留条件语句。
+\ifdoubleblind
+  % 仅隐藏页面署名仍可能保留 PDF 作者属性，因此匿名模式不执行署名命令。
+  \hypersetup{pdfauthor={},pdfsubject={}}
+\else
+% BEGIN AUTHOR
+\author[aff1]{Mira Chen}
+\author[aff1,aff2]{Theo Bell}
+\author[aff2]{Elena Ruiz\corref{cor1}}
+\ead{elena.ruiz@example.org}
 \cortext[cor1]{Corresponding author}
-\affiliation[aff1]{organization={Example University}, city={City}, country={Country}}
+\affiliation[aff1]{organization={Department of Computer Science, Example University},
+  city={Riverton}, country={United Kingdom}}
+\affiliation[aff2]{organization={Institute of Visual Computing, Example Institute},
+  city={Riverton}, country={United Kingdom}}
+% END AUTHOR
+\fi
 
 \begin{abstract}
-A fixed localization error affects small and large boxes differently.
-We shift one of two identical boxes by two pixels and compute their
-intersection over union. Increasing the width from 8 to 24 pixels
-raises the overlap score from 0.600 to 0.846. This worked example
-isolates the effect of width while keeping the height fixed.
+How far can a predicted box move before it fails an overlap test? The
+answer depends on the size of the object and the direction of the error. We
+translate a box while holding its width and height fixed, then calculate
+the intersection over union of the original and shifted boxes. A horizontal
+displacement of two pixels reduces the score to 0.600 for an eight-pixel
+box. The same displacement leaves a 24-pixel box at 0.846. For a threshold
+of 0.75, an exact calculation places the boundary at a width of 14 pixels.
+We then examine diagonal motion, coordinate rounding and image resizing.
+The examples show how to isolate the effect of geometry before interpreting
+a change in detector performance. All values follow from specified
+coordinates, so the calculations can be reproduced without a trained model
+or an image dataset.
 \end{abstract}
 
-% 按目标期刊要求启用下面的内容。启用后会生成独立的前置页。
+% 按目标期刊要求取消相应环境的注释，以生成独立前置页。
 % \begin{graphicalabstract}
 %   \centering
 %   \input{figures/overlap.tex}
 % \end{graphicalabstract}
 % \begin{highlights}
-%   \item A two-pixel shift has a larger effect on narrower boxes.
+%   \item A two-pixel shift gives IoUs of 0.600 and 0.846 at widths of 8 and 24 pixels.
+%   \item At IoU \(\geq\) 0.75, box width must be at least seven times the horizontal shift.
+%   \item A 14-pixel box shifted two pixels passes at IoU \(\geq\) 0.75 but fails at IoU \(>\) 0.75.
+%   \item Horizontal and vertical shifts can pass separately but fail together.
+%   \item An IoU of 0.74978 displays as 0.750 but falls below the 0.75 threshold.
 % \end{highlights}
 
 \begin{keyword}
 Object detection \sep Localization \sep Intersection over union
+\sep Small objects \sep Annotation quality
 \end{keyword}
 \end{frontmatter}

@@ -16,8 +16,8 @@ The [LaTeX Project Public License](https://www.latex-project.org/lppl/) versions
 
 ## 整理内容 / Local additions
 
-写作目录新增五个主文件、首页和正文示例、BibTeX 示例、可编辑的几何示意图及使用文档。CAS 的 [layout.tex](cas/layout.tex) 在文档层处理空 ORCID 脚注、关键词框宽度和 PDF 作者信息编码。预览图由写作入口编译生成。示例中的作者、单位和邮箱均为占位信息。
+写作目录新增五个主文件、首页和正文示例、BibTeX 示例、可编辑的几何示意图及使用文档。CAS 的 [layout.tex](cas/layout.tex) 在文档层处理空 ORCID 脚注、关键词框宽度和 PDF 作者信息编码。预览图由写作入口编译生成。示例中的作者、单位和邮箱均为占位信息。两套模板的 `paper.tex` 在 `doubleblind` 模式下跳过作者信息，避免向 PDF 属性写入署名。
 
-The five entry points, example manuscript, editable diagram, documentation and rendered previews were prepared for this collection. The CAS [layout file](cas/layout.tex) handles empty ORCID footnotes, keyword placement and PDF author encoding at document level. Author names, affiliations and email addresses in the starter manuscripts are placeholders.
+The five entry points, example manuscript, editable diagram, documentation and rendered previews were prepared for this collection. The CAS [layout file](cas/layout.tex) handles empty ORCID footnotes, keyword placement and PDF author encoding at document level. Author names, affiliations and email addresses in the starter manuscripts are placeholders. Both `paper.tex` files skip author details in `doubleblind` mode to keep names out of PDF metadata.
 
 The sample BibTeX entry follows the [Oxford Visual Geometry Group publication record](https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/pubs/everingham10.html). The numerical example follows directly from the displayed equations.

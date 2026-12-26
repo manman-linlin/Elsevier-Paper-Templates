@@ -30,9 +30,13 @@ Elsevier-Paper-Templates-main/
 
 **[下载完整模板（ZIP）](https://github.com/manman-linlin/Elsevier-Paper-Templates/archive/refs/heads/main.zip)**　无需注册 GitHub 账号或安装 Git。
 
+[**v1.0.0 分项下载**](https://github.com/manman-linlin/Elsevier-Paper-Templates/releases/tag/v1.0.0)　[Word 主稿](https://github.com/manman-linlin/Elsevier-Paper-Templates/releases/download/v1.0.0/Elsevier-Word-Templates.zip) · [投稿附件](https://github.com/manman-linlin/Elsevier-Paper-Templates/releases/download/v1.0.0/Elsevier-Submission-Materials.zip) · [LaTeX CAS](https://github.com/manman-linlin/Elsevier-Paper-Templates/releases/download/v1.0.0/Elsevier-LaTeX-CAS.zip) · [LaTeX elsarticle](https://github.com/manman-linlin/Elsevier-Paper-Templates/releases/download/v1.0.0/Elsevier-LaTeX-elsarticle.zip)
+
 [下载与解压](#下载与解压) · [快速开始](#快速开始) · [投稿材料清单](#投稿材料清单) · [投稿示例](#投稿示例) · [用 LaTeX 写作](#用-latex-写作) · [投稿前检查](#投稿前检查) · [常见问题](#常见问题) · [来源与许可](#来源与许可)
 
 ## 下载与解压
+
+完整模板包含全部 8 个文件夹。仅需某一类材料时，可直接选择上方的分项下载链接。两个 LaTeX 分项压缩包可直接上传至 Overleaf。以下步骤适用于完整模板。
 
 1. **下载压缩包。** 点击上方的“下载完整模板”，或在[仓库首页](https://github.com/manman-linlin/Elsevier-Paper-Templates)点击文件列表右上方的绿色 **Code** 按钮，选择 **Download ZIP**。
 2. **解压文件。** 在浏览器的下载记录或电脑的“下载”文件夹中找到 `Elsevier-Paper-Templates-main.zip`。在 Windows 上右键单击压缩包，选择“全部解压缩”或“全部提取”。在 macOS 上双击压缩包即可解压。
@@ -92,7 +96,7 @@ Elsevier-Paper-Templates-main/
 | Enter Abstract | 将 `03` 中的摘要正文粘贴至输入框，保存后核对特殊符号和换行。 |
 | Add Authors | 对照 `02` 和 `07`，按署名顺序录入姓名、单位和邮箱，指定通信作者。 |
 
-本例仅需上传封面页、匿名主稿和研究亮点。若系统提供审稿版 PDF 预览，提交前应确认其中未包含可识别作者身份的信息。
+本例仅需上传封面页、匿名主稿和研究亮点。若系统提供审稿版 PDF 预览，提交前应核对正文、页眉及文件属性。Windows 版 Word 的文档检查步骤见[匿名送审说明](05.Manuscripts/Word模板/README.md#匿名送审)。
 
 > 正式投稿通过目标期刊的投稿系统完成。请勿将未公开稿件、作者邮箱清单或照片上传至本公开仓库。
 
@@ -108,7 +112,7 @@ Elsevier-Paper-Templates-main/
 | elsarticle | 作者与编号 | [main-num-names.tex](05.Manuscripts/LaTeX模板/elsarticle/main-num-names.tex) |
 | elsarticle | 作者与年份 | [main-harv.tex](05.Manuscripts/LaTeX模板/elsarticle/main-harv.tex) |
 
-**Overleaf**　将所选文件夹内的全部文件和子目录压缩为 ZIP，确保打开压缩包后可直接看到上表中的主文件。上传至 Overleaf 后，指定主文件并选择 pdfLaTeX 编译器。
+**Overleaf**　选择上方的 CAS 或 elsarticle 分项压缩包，在 Overleaf 中选择 **New Project → Upload Project**，直接上传 ZIP。将上表对应的文件设为主文件，编译器选用 pdfLaTeX。如使用完整仓库，需先将 `cas` 或 `elsarticle` 文件夹内的内容单独压缩，确保主文件位于 ZIP 根目录。
 
 **本地编译**　安装包含 pdfLaTeX、BibTeX 和 latexmk 的 TeX 发行版。以 CAS 双栏为例，在 `cas` 目录中打开终端，运行以下命令生成 `main-dc.pdf`。
 
@@ -118,11 +122,15 @@ latexmk -pdf main-dc.tex
 
 `paper.tex` 用于编辑题名、作者和摘要，`body.tex` 用于撰写正文，`references.bib` 用于管理参考文献。
 
+**双匿名送审**　默认生成署名稿。使用匿名副本时，在所选主文件的 `\documentclass` 方括号内保留原有选项并追加 `,doubleblind`。例如，CAS 双栏的文档类声明为 `\documentclass[a4paper,fleqn,doubleblind]{cas-dc}`。重新编译后，检查正文、页眉、邮件链接和 PDF 属性中的“作者”字段。
+
+**匿名 PDF 与匿名源码需分别检查。** 若期刊还要求上传匿名源码，在投稿副本的 `paper.tex` 中删除 `% BEGIN AUTHOR` 与 `% END AUTHOR` 之间的内容，保留外层条件语句。另行核对致谢、基金、作者贡献、文件名及补充材料，排除可识别作者身份的信息和旧版编译文件。
+
 [LaTeX 中文指南](05.Manuscripts/LaTeX模板/README.md) · [LaTeX guide in English](05.Manuscripts/LaTeX模板/README.en.md)
 
 ## 投稿前检查
 
-各文件独立保存，修改主稿后，附件和投稿系统中的内容不会自动更新。Word 与 LaTeX 示例的题名和作者人数存在差异，核对时以论文定稿为准。
+各文件独立保存，修改主稿后，附件和投稿系统中的内容不会自动更新。Word、LaTeX 与配套材料采用同一篇示例论文，正文篇幅及图表编号随版本而异。投稿前以最终主稿为准。
 
 - [ ] 主稿、附件和投稿系统中的标题、摘要、署名顺序、单位和通信邮箱一致。
 - [ ] 已替换示例内容，并检查页眉、邮件链接、文档属性及图表中的嵌入数据。
@@ -131,7 +139,7 @@ latexmk -pdf main-dc.tex
 - [ ] 匿名稿的正文、文件名、批注、修订记录和补充材料符合期刊的匿名要求。
 - [ ] 已更新图表编号和文献引用，并逐页检查最终 PDF 的图注、公式、通栏图表和分页。
 
-可使用 Word 的“查找”功能逐项搜索示例文字，如 `Example Journal of Computer Vision`、`When two pixels`、`First Author`、`Mira Chen`、`Theo Bell`、`Elena Ruiz`、`Example University` 和 `example.org`。
+可使用 Word 的“查找”功能逐项搜索示例文字，如 `Example Journal of Computer Vision`、`When two pixels`、`M. Chen`、`Mira Chen`、`Theo Bell`、`Elena Ruiz`、`Example University` 和 `example.org`。
 
 ## 常见问题
 
@@ -152,7 +160,7 @@ latexmk -pdf main-dc.tex
 <details>
 <summary>数据可用性声明应如何修改？</summary>
 
-示例声明引用了 Word 主稿的表 1–4 和图 2 的嵌入式工作簿。使用时应根据实际研究重写数据来源、获取途径和访问限制，并核对图表编号及计算方法。声明可按期刊要求写入正文、在线填写或作为独立文件上传。
+示例声明说明了如何根据给定的检测框尺寸和位移复算结果，无需外部数据集。实际投稿时，需按研究情况说明数据来源、版本、获取方式和访问限制，公开数据应提供可用的链接或标识符。声明可按期刊要求写入正文、在线填写或作为独立文件上传。
 
 </details>
 
@@ -171,4 +179,4 @@ Word 版式参考及相关论文出处见 [Word 写作指南](05.Manuscripts/Wor
 
 ## 更新记录
 
-**2026-12-26**　按用途整理 8 个文件夹，补充下载说明、版式预览、投稿示例和检查清单。已使用 pdfLaTeX、BibTeX 和 latexmk 在本地验证全部 5 个 LaTeX 编译入口。
+[**v1.0.0**](https://github.com/manman-linlin/Elsevier-Paper-Templates/releases/tag/v1.0.0) · 2026-12-26　统一主稿与附件的示例信息，清理 Word 文档及内嵌工作簿的示例属性，完善 LaTeX 双匿名送审设置，提供 4 个独立下载包。5 个 LaTeX 入口均已在本地通过署名和匿名编译测试。

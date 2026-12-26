@@ -2,13 +2,13 @@
 
 简体中文 · [English](README.en.md)
 
-两套可独立使用的英文论文模板，提供 **CAS 单栏、双栏** 和 **elsarticle 三种引用格式**。同一目录里的入口共用题名、正文和参考文献。换版式时，只需换一个主文件编译。
+本目录提供 **CAS 单栏、双栏** 和 **elsarticle 三种引用格式**，共 5 个编译入口。同一目录下的主文件共用题名、正文和参考文献。
 
 | [CAS 单栏](cas/main-sc.tex) | [CAS 双栏](cas/main-dc.tex) | [elsarticle 预印本](elsarticle/main-num.tex) |
 |:---:|:---:|:---:|
 | [![CAS 单栏首页](previews/cas-sc.png)](previews/cas-sc.png) | [![CAS 双栏首页](previews/cas-dc.png)](previews/cas-dc.png) | [![elsarticle 数字引用版首页](previews/elsarticle-num.png)](previews/elsarticle-num.png) |
 
-点击图片可放大查看。三张预览使用同一个几何算例，演示题名、作者、公式、插图、表格和交叉引用。
+点击图片可查看首页。示例论文 *When two pixels change a detection match* 与 Word 版共用题名、署名、摘要和主要算例。LaTeX 正文为精简版，配有 1 幅矢量图和 2 张表，图表编号以当前稿件为准。
 
 ## 选择主文件
 
@@ -57,6 +57,14 @@ pdflatex main-dc.tex
 如果日志仍提示标签发生变化，再运行一次 pdfLaTeX。其他入口按相同顺序替换文件名。
 
 </details>
+
+## 署名与匿名送审
+
+默认编译生成署名稿。需要双匿名审稿时，在选定的 `main-*.tex` 的 `\documentclass` 方括号内添加 `doubleblind`，保留其他选项。例如，CAS 双栏可使用 `\documentclass[a4paper,fleqn,doubleblind]{cas-dc}`，elsarticle 数字引用版可使用 `\documentclass[preprint,12pt,doubleblind]{elsarticle}`。
+
+1. **生成匿名 PDF。** 在独立副本中修改选项后重新编译。模板跳过 `paper.tex` 中的作者、单位、通信邮箱及作者贡献等信息，清空 PDF 作者属性。若作者信息仍保留在源码中，移除 `doubleblind` 后重新编译可恢复署名。
+2. **核对送审文件。** 检查 PDF 首页、页眉页脚、文档属性和链接。正文、致谢、基金、图表和补充材料中的身份信息仍需按期刊要求逐项处理。
+3. **提交匿名源码。** 编译选项不会删除源文件中的信息。若需上传匿名源码，请在送审副本中删除 `paper.tex` 内 `% BEGIN AUTHOR` 与 `% END AUTHOR` 之间的全部内容，保留条件语句并重新编译。检查文件名、注释及压缩包内容，避免包含署名稿、旧编译产物或无关文件。
 
 ## 开始写作
 

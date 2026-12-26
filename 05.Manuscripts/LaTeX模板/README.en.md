@@ -8,7 +8,7 @@ Choose a single- or double-column CAS layout, or one of three citation styles fo
 |:---:|:---:|:---:|
 | [![Single-column first page](previews/cas-sc.png)](previews/cas-sc.png) | [![Double-column first page](previews/cas-dc.png)](previews/cas-dc.png) | [![Numeric preprint first page](previews/elsarticle-num.png)](previews/elsarticle-num.png) |
 
-Click any page to enlarge it. The sample manuscript uses a worked geometry example to demonstrate equations, a vector figure, a table and cross-references. The paper is in English and the source comments are in Chinese.
+Click any page to enlarge it. The sample paper *When two pixels change a detection match* shares its title, authors, abstract and main examples with the Word version. The shorter LaTeX manuscript has one vector figure and two tables. Check all figure and table numbers against the final manuscript. The paper is in English and the source comments are in Chinese.
 
 ## Pick an entry point
 
@@ -39,6 +39,14 @@ latexmk -pdf main-num.tex
 Substitute any main file in the same directory. The PDF appears next to the main file. For a manual build, run pdfLaTeX once, BibTeX on the base name, then pdfLaTeX twice. Repeat the last step if the log requests another pass.
 
 **Overleaf** — Zip the contents of the chosen directory so the main files are at the root of the archive. Upload the ZIP, select the main file from the table and choose pdfLaTeX.
+
+## Preparing an anonymous submission
+
+The default build shows the authors. For double-anonymous review, add `doubleblind` to the options of `\documentclass` in the selected `main-*.tex`, keeping the other options. Examples include `\documentclass[a4paper,fleqn,doubleblind]{cas-dc}` and `\documentclass[preprint,12pt,doubleblind]{elsarticle}`.
+
+1. **Build the anonymous PDF.** Work in a separate copy and recompile. The templates skip the author block in `paper.tex`, including affiliations, email and contributions, and clear the PDF author field. Removing `doubleblind` restores the byline if the source still contains the author block.
+2. **Review the result.** Check the title page, running heads, footers, document properties and links. Review the text, acknowledgements, funding, figures and supplementary materials for identifying details as required by the journal.
+3. **If anonymous source files are required**, delete the contents between `% BEGIN AUTHOR` and `% END AUTHOR` in the submission copy of `paper.tex`. Keep the surrounding conditionals and recompile. The class option alone leaves names in the source. Review file names, comments and archive contents, and exclude signed copies, stale build files and unrelated material.
 
 ## Write your paper
 
