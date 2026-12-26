@@ -1,0 +1,77 @@
+% 这是一段可整体替换的示例正文。文中数字来自几何计算，不是实验结果。
+\section{Introduction}
+\label{sec:introduction}
+The PASCAL VOC challenge uses bounding boxes to evaluate object
+detection. A description of the benchmark appears in
+\examplecite{everingham2010voc}. Here we ask how much a fixed horizontal
+shift changes the overlap of two boxes.
+
+\section{Geometry}
+\label{sec:geometry}
+Consider two boxes of width \(w\) and height \(h\), with a horizontal
+offset \(d\) between them, where \(0 \leq d < w\). Figure~\ref{fig:overlap}
+shows the shared area. Dividing it by the area of the union gives
+\begin{equation}
+  \operatorname{IoU} = \frac{(w-d)h}{(w+d)h} = \frac{w-d}{w+d}.
+  \label{eq:iou}
+\end{equation}
+
+% 换成自己的图片时，用下一行注释里的命令替换 \input。
+\begin{figure}[htbp]
+  \centering
+  % \includegraphics[width=.9\linewidth]{figures/result.pdf}
+  \input{figures/overlap.tex}
+  \caption{Two boxes of width 8 share 6 pixels along the horizontal axis.}
+  \label{fig:overlap}
+\end{figure}
+
+\section{Worked example}
+\label{sec:example}
+For \(d=2\), the width of the intersection is \(w-2\) and that of the
+union is \(w+2\). Table~\ref{tab:scores} applies Eq.~\eqref{eq:iou} to
+three widths. All lengths are in pixels.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Overlap at a fixed two-pixel offset.}
+  \label{tab:scores}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+    \toprule
+    Width & Shared width & Union width & IoU \\
+    \midrule
+     8 &  6 & 10 & 0.600 \\
+    16 & 14 & 18 & 0.778 \\
+    24 & 22 & 26 & 0.846 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\subsection{A threshold check}
+\label{sec:threshold}
+Suppose a match requires an IoU of at least \(0.75\). The first row
+of Table~\ref{tab:scores} falls below this threshold, while the other
+two rows pass. We can also find the smallest width that passes without
+testing every possible box. For a threshold \(0 < t < 1\), rearranging
+Eq.~\eqref{eq:iou} gives
+\begin{equation}
+  w \geq d\,\frac{1+t}{1-t}.
+  \label{eq:threshold}
+\end{equation}
+Substituting \(d=2\) and \(t=0.75\) gives \(w \geq 14\) pixels.
+At exactly 14 pixels the shared width is 12 and the union spans 16,
+so the score is exactly \(0.75\).
+
+\section{Discussion}
+\label{sec:discussion}
+The height cancels out because both boxes have identical vertical
+limits. A vertical shift would reduce the shared height as well.
+The bound in Eq.~\eqref{eq:threshold} therefore applies only to
+horizontal shifts of equal boxes. The numbers in
+Table~\ref{tab:scores} are geometric calculations, independent of
+any detector or dataset.
+
+\section{Conclusion}
+\label{sec:conclusion}
+A two-pixel shift spans a quarter of the narrowest box but only
+one twelfth of the widest. The ratio \(d/w\) explains the difference
+in the scores.

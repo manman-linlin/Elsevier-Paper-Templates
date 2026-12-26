@@ -1,0 +1,21 @@
+% 可编辑的矢量示意图。仅依赖 LaTeX picture 和 xcolor。
+\begingroup
+\setlength{\unitlength}{1pt}
+\sffamily\footnotesize
+\definecolor{leftbox}{HTML}{245288}
+\definecolor{rightbox}{HTML}{A84A19}
+\definecolor{sharedbox}{HTML}{146C67}
+\begin{picture}(180,66)
+  \put(0,12){\color{leftbox!18}\rule{36pt}{42pt}}
+  \put(36,12){\color{sharedbox!15}\rule{108pt}{42pt}}
+  \put(144,12){\color{rightbox!20}\rule{36pt}{42pt}}
+  \linethickness{.8pt}
+  \put(0,12){\color{leftbox}\framebox(144,42){}}
+  \put(36,12){\color{rightbox}\framebox(144,42){}}
+  \put(0,54){\makebox(144,12){\color{leftbox}Reference box}}
+  \put(36,0){\makebox(144,12){\color{rightbox}Shifted box}}
+  \put(0,12){\makebox(36,42){\color{leftbox}2}}
+  \put(36,12){\makebox(108,42){\color{sharedbox}\bfseries 6 shared}}
+  \put(144,12){\makebox(36,42){\color{rightbox}2}}
+\end{picture}%
+\endgroup

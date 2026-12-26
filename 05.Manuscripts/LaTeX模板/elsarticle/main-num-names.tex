@@ -1,0 +1,18 @@
+% !TeX program = pdflatex
+% 作者加编号 Author [1]。请在 elsarticle 目录编译，标题和作者在 paper.tex，正文在 body.tex。
+% 如需要双倍行距，请在 documentclass 的选项中加入 review。
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,booktabs,graphicx,xcolor}
+\usepackage[hidelinks]{hyperref}
+\pdfstringdefDisableCommands{\def\corref#1{}}
+
+% 正文可直接用 \citep 或 \citet。这里用同一段正文演示三种引用效果。
+\newcommand{\examplecite}[1]{\citet{#1}}
+
+\begin{document}
+\input{paper.tex}
+\input{body.tex}
+
+\bibliographystyle{elsarticle-num-names}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,19 @@
+% CAS 2.4 的局部修正。上游 .cls 和 .sty 保持原样。
+\ExplSyntaxOn
+% 无 ORCID 时不输出空的 ORCID 脚注。填写 ORCID 后自动恢复。
+\cs_new_eq:NN \originalPrintOrcid \printorcid
+\RenewDocumentCommand \printorcid {}
+  { \seq_if_empty:NF \g_stm_orcid_seq { \originalPrintOrcid } }
+% 关键词框位于摘要左侧的预留区域，不占用摘要本身的行宽。
+\AddToHook{env/Abstract/begin}
+  { \box_set_wd:Nn \g_stm_key_box { 0pt } }
+% 统一编码 PDF 属性中的作者名，避免多位作者之间出现乱码。
+\AddToHook{cmd/maketitle/after}
+  {
+    \ifnum\value{blind}>0\relax
+      \hypersetup{pdfauthor={},pdfsubject={}}
+    \else
+      \hypersetup{pdfauthor={\__short_authors:},pdfsubject={}}
+    \fi
+  }
+\ExplSyntaxOff

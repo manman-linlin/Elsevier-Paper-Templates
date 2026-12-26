@@ -1,0 +1,18 @@
+% !TeX program = pdflatex
+% CAS 双栏入口。请在 cas 目录编译，标题和作者在 paper.tex，正文在 body.tex。
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\documentclass[a4paper,fleqn]{cas-dc}
+
+% 数字引用。改用作者年份制时，将 numbers 换成 authoryear。
+\usepackage[numbers]{natbib}
+\input{layout.tex}
+
+\begin{document}
+\input{paper.tex}
+\input{body.tex}
+
+% 如已在 paper.tex 为各作者填写贡献，可启用下一行。
+% \printcredits
+\bibliographystyle{cas-model2-names}
+\bibliography{references}
+\end{document}

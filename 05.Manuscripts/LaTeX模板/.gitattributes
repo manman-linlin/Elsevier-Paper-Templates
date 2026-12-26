@@ -1,0 +1,14 @@
+* text=auto
+*.md text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+
+# Preserve original bytes and keep upstream code out of language statistics.
+upstream/** -text !eol linguist-vendored
+*.cls -text linguist-vendored
+*.sty -text linguist-vendored
+*.bst -text linguist-vendored

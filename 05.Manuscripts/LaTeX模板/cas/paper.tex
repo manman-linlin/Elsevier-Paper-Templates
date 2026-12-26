@@ -1,0 +1,37 @@
+% 替换题名、短标题、作者、单位和通信邮箱。此文件由单栏与双栏入口共用。
+\shorttitle{Bounding box overlap}
+\shortauthors{F. Author and S. Author}
+\title[mode=title]{How a two-pixel shift changes bounding box overlap}
+
+\author[1]{First Author}
+% \credit{Methodology, Writing -- original draft}
+\author[1]{Second Author}
+\cormark[1]
+\ead{author@example.org}
+% \credit{Supervision, Writing -- review and editing}
+\affiliation[1]{organization={Example University}, city={City}, country={Country}}
+\cortext[cor1]{Corresponding author}
+
+% CAS 会将摘要写入临时文件，请将结束标记单独放在一行。
+\begin{abstract}
+A fixed localization error affects small and large boxes differently.
+We shift one of two identical boxes by two pixels and compute their
+intersection over union. Increasing the width from 8 to 24 pixels
+raises the overlap score from 0.600 to 0.846. This worked example
+isolates the effect of width while keeping the height fixed.
+\end{abstract}
+
+% 按目标期刊要求启用下面的内容。启用后会生成独立的前置页。
+% \begin{graphicalabstract}
+%   \centering
+%   \input{figures/overlap.tex}
+% \end{graphicalabstract}
+% \begin{highlights}
+%   \item A two-pixel shift has a larger effect on narrower boxes.
+% \end{highlights}
+
+\begin{keywords}
+Object detection \sep Localization \sep Intersection over union
+\end{keywords}
+
+\maketitle

@@ -1,0 +1,13 @@
+# Word lock files and temporary copies
+~$*
+.~lock.*#
+*.tmp
+*.wbk
+*.asd
+*.bak
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+# Keep private work in a separate folder.
+private/
